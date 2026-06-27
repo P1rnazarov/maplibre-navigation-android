@@ -27,6 +27,7 @@ import org.maplibre.navigation.core.navigation.AndroidMapLibreNavigation
 import org.maplibre.navigation.core.navigation.MapLibreNavigationOptions
 import org.maplibre.navigation.ui.compose.NavigationScreen
 import org.maplibre.navigation.ui.compose.state.NavigationViewModel
+import org.maplibre.navigation.ui.compose.voice.AndroidSpeechPlayer
 import org.maplibre.spatialk.geojson.Position
 
 /**
@@ -49,7 +50,10 @@ class ComposeNavigationActivity : ComponentActivity() {
             locationEngine = replayEngine,
             options = MapLibreNavigationOptions(defaultMilestonesEnabled = true),
         )
-        viewModel = NavigationViewModel(navigation)
+        viewModel = NavigationViewModel(
+            navigation = navigation,
+            speechPlayer = AndroidSpeechPlayer(this),
+        )
 
         setContent {
             val state by viewModel.uiState.collectAsState()

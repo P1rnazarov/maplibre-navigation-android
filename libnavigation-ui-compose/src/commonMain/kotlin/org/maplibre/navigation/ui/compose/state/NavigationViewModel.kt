@@ -14,6 +14,8 @@ import org.maplibre.navigation.core.routeprogress.RouteProgress
 import org.maplibre.navigation.core.utils.Constants
 import org.maplibre.navigation.core.utils.RouteUtils
 import org.maplibre.navigation.ui.compose.format.Formatters
+import org.maplibre.navigation.ui.compose.voice.NoOpSpeechPlayer
+import org.maplibre.navigation.ui.compose.voice.SpeechPlayer
 import org.maplibre.spatialk.polyline.PolylineEncoding
 
 /**
@@ -25,12 +27,15 @@ import org.maplibre.spatialk.polyline.PolylineEncoding
  */
 class NavigationViewModel(
     private val navigation: MapLibreNavigation,
+    private val speechPlayer: SpeechPlayer = NoOpSpeechPlayer(),
 ) : ViewModel() {
 
     private val routeUtils = RouteUtils()
 
     private val _uiState = MutableStateFlow(NavigationUiState())
     val uiState: StateFlow<NavigationUiState> = _uiState.asStateFlow()
+
+    private var lastAnnouncement: String? = null
 
     private val progressListener = ProgressChangeListener { location, routeProgress ->
         onProgressChange(location, routeProgress)
@@ -62,7 +67,11 @@ class NavigationViewModel(
         navigation.startNavigation(route)
     }
 
-    fun toggleMute() = _uiState.update { it.copy(muted = !it.muted) }
+    fun toggleMute() {
+        val muted = !_uiState.value.muted
+        _uiState.update { it.copy(muted = muted) }
+        speechPlayer.setMuted(muted)
+    }
 
     fun setFollowing(following: Boolean) = _uiState.update { it.copy(following = following) }
 
@@ -76,6 +85,14 @@ class NavigationViewModel(
         val banner = routeUtils.findCurrentBannerInstructions(currentStep, stepDistanceRemaining)
         val primary = banner?.primary
         val secondary = banner?.secondary
+
+        val announcement = routeUtils
+            .findCurrentVoiceInstructions(currentStep, stepDistanceRemaining)
+            ?.announcement
+        if (announcement != null && announcement != lastAnnouncement) {
+            lastAnnouncement = announcement
+            speechPlayer.play(announcement)
+        }
 
         _uiState.update { state ->
             state.copy(
@@ -96,6 +113,7 @@ class NavigationViewModel(
     public override fun onCleared() {
         navigation.removeProgressChangeListener(progressListener)
         navigation.removeOffRouteListener(offRouteListener)
+        speechPlayer.shutdown()
         super.onCleared()
     }
 }
