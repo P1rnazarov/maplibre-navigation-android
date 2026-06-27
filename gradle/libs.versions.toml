@@ -8,6 +8,11 @@ kotlinx-coroutines = "1.10.0"
 kotlin-dokka = "2.0.0"
 nexus = "2.0.0"
 kermit = "2.0.8"
+compose-multiplatform = "1.10.3"
+lifecycle-multiplatform = "2.10.0"
+maplibre-compose = "0.13.0"
+androidx-activity-compose = "1.10.1"
+okhttp = "4.12.0"
 maplibre = "11.13.5"
 maplibre-turf = "6.0.1"
 maplibre-annotation = "3.0.2"
@@ -34,6 +39,8 @@ android-library = { id = "com.android.library", version.ref = "android-gradle-pl
 android-application = { id = "com.android.application", version.ref = "android-gradle-plugin" }
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "compose-multiplatform" }
+compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-dokka = { id = "org.jetbrains.dokka", version.ref = "kotlin-dokka" }
 kotlin-cocoapods = { id = "org.jetbrains.kotlin.native.cocoapods", version.ref = "kotlin" }
 kotlinx-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
@@ -47,6 +54,12 @@ spatialk-geojson = { group = "org.maplibre.spatialk", name = "geojson", version.
 spatialk-turf = { group = "org.maplibre.spatialk", name = "turf", version.ref = "spatial-k" }
 spatialk-polyline = { group = "org.maplibre.spatialk", name = "polyline-encoding", version.ref = "spatial-k" }
 kermit = { group = "co.touchlab", name = "kermit", version.ref = "kermit" }
+
+# Compose Multiplatform
+maplibre-compose = { group = "org.maplibre.compose", name = "maplibre-compose", version.ref = "maplibre-compose" }
+androidx-lifecycle-viewmodel-compose-mp = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "lifecycle-multiplatform" }
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "androidx-activity-compose" }
+okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
 
 # Android
 maplibre = { group = "org.maplibre.gl", name = "android-sdk", version.ref = "maplibre" }

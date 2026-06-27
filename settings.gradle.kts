@@ -19,4 +19,5 @@ rootProject.name = "maplibre-navigation"
 include(":maplibre-navigation-core")
 include(":maplibre-navigation-location-gms")
 include(":libandroid-navigation-ui")
+include(":libnavigation-ui-compose")
 include(":app")

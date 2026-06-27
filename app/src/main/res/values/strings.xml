@@ -1,6 +1,9 @@
 <resources>
     <string name="app_name">Maplibre Navigation SDK for Android</string>
 
+    <string name="title_compose_navigation">Compose UI (Multiplatform)</string>
+    <string name="description_compose_navigation">Navigation UI built with Compose Multiplatform, replayed along a Valhalla route.</string>
+
     <string name="title_mock_navigation">Mock Navigation</string>
     <string name="description_mock_navigation">Mock a navigation session using a mock location engine.</string>
 

@@ -64,6 +64,13 @@
                 android:value=".MainActivity" />
         </activity>
         <activity
+            android:name=".ComposeNavigationActivity"
+            android:label="@string/title_compose_navigation">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".MainActivity" />
+        </activity>
+        <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>

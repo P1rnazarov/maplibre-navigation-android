@@ -39,6 +39,11 @@ public class MainActivity extends AppCompatActivity implements PermissionsListen
 
         // Specify an adapter
         list.add(new SampleItem(
+            getString(R.string.title_compose_navigation),
+            getString(R.string.description_compose_navigation),
+            ComposeNavigationActivity.class
+        ));
+        list.add(new SampleItem(
             getString(R.string.title_mock_navigation),
             getString(R.string.description_mock_navigation),
             MockNavigationActivity.class

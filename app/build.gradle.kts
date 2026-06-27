@@ -2,6 +2,8 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlinx.serialization)
+    alias(libs.plugins.compose.multiplatform)
+    alias(libs.plugins.compose.compiler)
 }
 
 apply {
@@ -28,7 +30,8 @@ android {
 
     defaultConfig {
         applicationId = "org.maplibre.navigation.android.example"
-        compileSdk = 35
+        // maplibre-compose 0.13.0 (через :libnavigation-ui-compose) требует compileSdk 36+
+        compileSdk = 36
         minSdk = 23
 
         versionCode = 1
@@ -69,6 +72,17 @@ android {
 
 dependencies {
     implementation(project(":libandroid-navigation-ui"))
+
+    // Compose Multiplatform UI (новый модуль) + демо на Compose
+    implementation(project(":libnavigation-ui-compose"))
+    implementation(compose.runtime)
+    implementation(compose.foundation)
+    implementation(compose.material3)
+    implementation(compose.ui)
+    implementation(libs.androidx.activity.compose)
+
+    // Загрузка маршрута для демо (Valhalla)
+    implementation(libs.okhttp)
 
     implementation(libs.maplibre)
 
